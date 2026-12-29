@@ -3,17 +3,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('panel_expolog_tema')==='claro')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <style>
-:root{color-scheme:dark;--bg:#081626;--soft:#0F2439;--in:#132C46;--line:#1C3A58;--line2:#26496B;--ink:#EAF1F8;--mut:#8FA6BD;--acc:#3D8BFF;--btn:#1F6FE0;--sig:#F2B705;--ok:#3CCB86;--bad:#FF7B6B;--h1:#0C2D52;--h2:#08182A}
-:root[data-theme=light]{color-scheme:light;--bg:#EDF2F7;--soft:#fff;--in:#F4F7FB;--line:#D5DFEA;--line2:#C2D0DF;--ink:#10253B;--mut:#5A6D82;--acc:#1F6FE0;--sig:#E0A800;--ok:#1E8A57;--bad:#C0392B;--h1:#123E6E;--h2:#0B2747}
+:root{color-scheme:dark;--bg:#081626;--soft:#0F2439;--in:#132C46;--line:#1C3A58;--line2:#26496B;--ink:#EAF1F8;--mut:#8FA6BD;--acc:#3D8BFF;--btn:#1F6FE0;--sig:#F2B705;--ok:#3CCB86;--bad:#FF7B6B;--ter:#38C77E;--h1:#0C2D52;--h2:#08182A}
+:root[data-theme=light]{color-scheme:light;--bg:#EDF2F7;--soft:#fff;--in:#F4F7FB;--line:#D5DFEA;--line2:#C2D0DF;--ink:#10253B;--mut:#5A6D82;--acc:#1F6FE0;--sig:#E0A800;--ok:#1E8A57;--bad:#C0392B;--ter:#1E9A5C;--h1:#123E6E;--h2:#0B2747}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Barlow,system-ui,sans-serif}
 h1,h2,.k b{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700}
-header{background:linear-gradient(110deg,var(--h1),var(--h2) 70%);color:#EAF1F8;border-bottom:1px solid var(--line2)}.w{max-width:1160px;margin:auto;padding:0 20px}
-header .w{padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-header svg{width:44px;height:44px;color:#38C77E;flex:none}
-h1{font-size:32px;line-height:1.05;margin:0 auto 0 0}h2{font-size:22px;line-height:1.1;margin:0 0 12px}p{margin:0 0 12px}
-#sync{font-size:14px;text-align:right;color:#B7C9DC}#sync b{display:block;color:#EAF1F8}
-header .s{background:rgba(8,22,38,.55)!important;border-color:rgba(127,182,255,.35)!important;color:#EAF1F8!important;border-radius:999px}
-nav{width:100%;display:flex;gap:4px;margin-top:8px}nav button{border:0;background:none;color:#B7C9DC;border-radius:10px 10px 0 0;padding:0 16px}nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:inset 0 3px var(--acc)}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,var(--soft),var(--bg));border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column}
+.marca{display:flex;align-items:center;gap:10px;padding:0 6px 18px;margin-bottom:14px;border-bottom:1px solid var(--line);font:700 21px/1.05 "Barlow Condensed",Barlow,sans-serif}.marca .i{width:34px;height:34px;color:var(--ter)}
+nav{display:grid;gap:4px}nav button{display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--mut);font-weight:500;text-align:left}nav button:hover{background:var(--in);color:var(--ink)}nav button[aria-selected=true]{background:var(--btn);color:#fff}
+#sync{margin-top:auto;font-size:14px;color:var(--mut);background:var(--in);border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}#sync b{display:flex;gap:8px;align-items:center;color:var(--ink);line-height:1.2;margin-bottom:2px}#sync b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}#sync.mal b::before{background:var(--sig)}#sync .s{display:block;margin-top:8px;width:100%}
+header{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--h1),var(--h2) 75%);color:#EAF1F8;border-bottom:1px solid var(--line2)}
+header .w{position:relative;display:flex;align-items:center;gap:16px;min-height:118px}header h1{margin:0}header p{margin:4px 0 0;color:#B7C9DC}
+header .dib{position:absolute;right:150px;bottom:0;height:112px;opacity:.55}header .s{margin-left:auto;white-space:nowrap;flex:none;background:rgba(8,22,38,.7);border-color:rgba(127,182,255,.35);border-radius:999px}
+h1{font-size:34px;line-height:1.05}h2{font-size:22px;line-height:1.1;margin:0 0 12px}p{margin:0 0 12px}
 button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line2);border-radius:10px;background:var(--in);padding:0 12px}
 button{cursor:pointer;font-weight:600}button:hover,input:hover,select:hover{border-color:var(--acc)}button.p{background:var(--btn);color:#fff;border-color:var(--btn)}button.s{min-height:34px;padding:0 10px;font-size:14px}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -21,21 +25,33 @@ input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--btn)
 main.w{padding-top:24px;padding-bottom:60px}section[hidden],[hidden]{display:none!important}
 .f{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.f label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mut);flex:1 1 150px}.f label :is(input,select){font-size:16px;color:var(--ink)}.f label.x{flex:3 1 260px}.f label.c{display:flex;align-items:center;gap:8px;min-height:44px}
 .box{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:22px}
-.m{color:var(--mut);font-size:14px}.err{color:var(--bad);font-weight:600;white-space:pre-line}
+.m{color:var(--mut);font-size:14px}.err:empty{display:none}.err{color:var(--bad);font-weight:600;white-space:pre-line}
 .sc{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:14px;font-weight:600;color:var(--mut)}tbody:last-child tr:last-child td{border-bottom:0}td.n,th.n{text-align:right}tfoot td{font-weight:600;border:0}
-.big td{font-size:19px;font-weight:700}.k{display:flex;flex-wrap:wrap;gap:6px 34px;margin-bottom:16px}.k span{color:var(--mut)}.k b{font-size:32px;display:block;line-height:1.05;color:var(--ink)}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.k>div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mut)}.k b{font-size:32px;display:block;line-height:1.05;color:var(--ink)}.k b small{font-size:20px;color:var(--mut)}.k i{display:block;height:6px;border-radius:3px;background:var(--in);margin-top:10px;overflow:hidden}.k i::before{content:"";display:block;height:100%;width:var(--p);background:var(--c);border-radius:3px}
+.t{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}.t h2{margin:0}.ch{display:flex;gap:6px}.ch button{border-radius:999px;min-height:38px;font-size:14px}.ch button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px;margin-bottom:26px}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;align-items:end;text-align:left;font-weight:400;font-size:14px;line-height:1.3;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--soft);min-height:128px}
+.card>span:first-child{grid-column:1/3;align-self:start;display:flex;justify-content:space-between;align-items:center;gap:6px}.card strong{font:700 24px/1 "Barlow Condensed",Barlow,sans-serif}.card em{font-style:normal;font-size:13px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--in);color:var(--mut)}.card.on em{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc)}
+.card svg{width:52px;height:66px;color:var(--line2)}.card.on svg{color:var(--acc)}.card small{display:block;font-size:13px;color:var(--mut)}.card b{font-weight:600}.card[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+#lib{position:sticky;bottom:14px;z-index:2;background:var(--soft);border:1px solid var(--acc);border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35);margin-bottom:26px}#lib label{flex:0 1 180px}#lib b{align-self:center;margin-right:auto}#lib p{margin:0;width:100%}#lib p:empty{display:none}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}.tot:empty{display:none}.tot>div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mut)}.tot b{display:block;font:700 25px/1.15 "Barlow Condensed",Barlow,sans-serif;color:var(--ink)}.tot>div:last-child{background:var(--btn);border-color:var(--btn);color:#fff}.tot>div:last-child b{color:#fff}
+details{background:var(--soft);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}summary{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;list-style:none;border-radius:14px}summary::-webkit-details-marker{display:none}summary:hover{background:var(--in)}summary b{display:block;color:var(--ink);font:700 20px/1.1 "Barlow Condensed",Barlow,sans-serif}summary span{flex:1;color:var(--mut);font-size:15px}summary>.i:first-child{width:26px;height:26px;color:var(--ter)}summary>.i:last-child{transition:transform .15s}details[open] summary>.i:last-child{transform:rotate(90deg)}details>div{padding:4px 18px 18px}
 .use{color:var(--ok);font-weight:600}.warn{background:color-mix(in srgb,var(--sig) 16%,var(--soft));border:1px solid color-mix(in srgb,var(--sig) 45%,transparent);padding:10px 14px;border-radius:10px;margin-bottom:10px}
 dialog{border:1px solid var(--line2);border-radius:16px;background:var(--soft);color:var(--ink);width:min(520px,94vw);padding:22px}dialog::backdrop{background:rgba(4,12,22,.7)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;max-width:92vw}
 #login{position:fixed;inset:0;background:linear-gradient(110deg,var(--h1),var(--h2) 70%);display:grid;place-items:center;padding:16px;z-index:5}#lg{width:min(380px,100%);display:grid;gap:12px;margin:0}#lg label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mut)}#lg input{font-size:16px;color:var(--ink)}#lg h2,#lg p{margin:0}
-@media(max-width:600px){h1{font-size:26px}header svg{width:34px;height:34px}#sync{text-align:left;width:100%;order:3}nav{order:4}nav button{padding:0 10px}}
+@media(max-width:820px){.shell{display:block}aside{position:static;height:auto;padding:12px 16px;border:0;border-bottom:1px solid var(--line)}.marca{display:none}nav{grid-template-columns:repeat(3,auto);justify-content:start}nav button{padding:0 10px;gap:8px}#sync{margin-top:10px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}#sync .s{width:auto;margin:0 0 0 auto}header .w{min-height:92px}.w{padding:0 16px}h1{font-size:27px}}
+@media(max-width:560px){nav .i{display:none}header .dib{opacity:.25}.k{gap:8px}.k>div,.tot>div{padding:10px}.k b{font-size:23px}.k b small{font-size:15px}.k>div,.tot>div{font-size:13px}.tot{gap:8px}.tot b{font-size:18px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="w"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 42V18l9-8 9 8v24ZM25 42V24l9-8 9 8v18ZM5 26h18M5 34h18M25 32h18"/></svg><h1>Registro de silos</h1><div id="sync"></div><button type="button" class="s" id="tema"></button>
-<nav role="tablist"><button role="tab" data-t="silos">Silos</button><button role="tab" data-t="prof">Proforma</button><button role="tab" data-t="conf">Configuración</button></nav></div></header>
+<div class="shell"><aside><div class="marca"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l4-4 4 4v12ZM13 21V11l4-4 4 4v10ZM3 13h8M3 17h8M13 16h8"/></svg><span>Registro de silos</span></div>
+<nav role="tablist"><button role="tab" data-t="silos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l4-4 4 4v12ZM13 21V11l4-4 4 4v10ZM3 13h8M3 17h8M13 16h8"/></svg>Silos</button><button role="tab" data-t="prof"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6ZM14 3v4h4M9 12h6M9 16h6"/></svg>Proforma</button><button role="tab" data-t="conf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configuración</button></nav><div id="sync"></div></aside>
+<div><header><svg class="dib" viewBox="0 0 460 112" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#5E88B5"/><stop offset=".45" stop-color="#4A739F"/><stop offset="1" stop-color="#24476D"/></linearGradient></defs><path d="M20 112 176 22h250M176 22v30M247 18v8M319 18v8" stroke="#7FA6CF" stroke-width="4" fill="none"/><path d="M150 112V52l29.0 -20 29.0 20V112Z" fill="url(#g)"/><path d="M150 52l29.0 -20 29.0 20Z" fill="#7FA6CF"/><path d="M150 64h58" stroke="#0B2747" stroke-opacity=".45"/><path d="M150 76h58" stroke="#0B2747" stroke-opacity=".45"/><path d="M150 88h58" stroke="#0B2747" stroke-opacity=".45"/><path d="M150 100h58" stroke="#0B2747" stroke-opacity=".45"/><path d="M214 112V40l33.0 -22 33.0 22V112Z" fill="url(#g)"/><path d="M214 40l33.0 -22 33.0 22Z" fill="#7FA6CF"/><path d="M214 52h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M214 64h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M214 76h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M214 88h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M214 100h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M286 112V40l33.0 -22 33.0 22V112Z" fill="url(#g)"/><path d="M286 40l33.0 -22 33.0 22Z" fill="#7FA6CF"/><path d="M286 52h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M286 64h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M286 76h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M286 88h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M286 100h66" stroke="#0B2747" stroke-opacity=".45"/><path d="M358 112V58l25.0 -17 25.0 17V112Z" fill="url(#g)"/><path d="M358 58l25.0 -17 25.0 17Z" fill="#7FA6CF"/><path d="M358 70h50" stroke="#0B2747" stroke-opacity=".45"/><path d="M358 82h50" stroke="#0B2747" stroke-opacity=".45"/><path d="M358 94h50" stroke="#0B2747" stroke-opacity=".45"/><path d="M358 106h50" stroke="#0B2747" stroke-opacity=".45"/><path d="M414 112V74l18.0 -12 18.0 12V112Z" fill="url(#g)"/><path d="M414 74l18.0 -12 18.0 12Z" fill="#7FA6CF"/><path d="M414 86h36" stroke="#0B2747" stroke-opacity=".45"/><path d="M414 98h36" stroke="#0B2747" stroke-opacity=".45"/><path d="M414 110h36" stroke="#0B2747" stroke-opacity=".45"/></svg><div class="w"><div><h1 id="tit"></h1><p id="sub"></p></div><button type="button" class="s" id="tema"></button></div></header>
 <main class="w">
 <section id="silos">
+ <div class="k" id="kpi"></div>
  <form class="box ed" id="fa"><h2>Asignar silos</h2><div class="f">
-  <label class="x">N° de silo (uno o varios, con coma)<input id="aS" placeholder="112, 117, 207" autocomplete="off" required></label>
+  <label class="x">N° de silo, o tocalos abajo<input id="aS" placeholder="112, 117, 207" autocomplete="off" required></label>
   <label>Exportador<select id="aE"></select></label>
   <label>Cereal<select id="aP"></select></label>
   <label>Fecha de asignación<input id="aF" type="date" required></label>
@@ -43,26 +59,25 @@ dialog{border:1px solid var(--line2);border-radius:16px;background:var(--soft);c
   <div id="aCap" class="f" style="margin-top:14px"></div>
   <label class="c" id="aRw" hidden style="display:block;margin-top:12px"><input type="checkbox" id="aR"> Liberarlos ese mismo día y volver a asignarlos</label>
   <p id="aM" class="err" role="alert" style="margin:10px 0 0"></p></form>
- <div class="k" id="kpi"></div>
- <div class="f" style="margin-bottom:12px"><label>Mostrar<select id="vE"><option value="uso">En uso</option><option value="lib">Liberados</option><option value="">Todos</option></select></label>
-  <label>Exportador<select id="vX"></select></label><label>Cereal<select id="vP"></select></label><label>Buscar silo<input id="vQ" inputmode="numeric"></label></div>
- <div class="f ed" id="lib" hidden style="margin-bottom:12px"><b id="libN" style="align-self:center"></b><label>Fecha de salida<input type="date" id="lF"></label><button class="p" id="lB" type="button">Liberar seleccionados</button></div>
- <p id="lM" class="err" role="alert"></p>
- <div class="sc"><table><thead><tr><th class="ed"></th><th>Silo</th><th>Exportador</th><th>Cereal</th><th class="n">Tn</th><th>Asignado</th><th>Salida</th><th>Nota</th><th class="ed"></th></tr></thead><tbody id="tb"></tbody></table></div>
+ <div class="t"><h2>Estado de los silos</h2><div class="ch" id="ch"><button type="button" data-f="">Todos</button><button type="button" data-f="uso">En uso</button><button type="button" data-f="no">Sin asignar</button></div></div>
+ <div id="cards"></div>
+ <div class="f" id="lib" hidden><b id="libN"></b><label>Fecha de salida<input type="date" id="lF"></label><button class="p" id="lB" type="button">Liberar</button><button type="button" id="lR">Reasignar</button><button type="button" id="lE1">Editar</button><button type="button" id="lC">Cancelar</button><p id="lM" class="err" role="alert"></p></div>
+ <div class="t"><h2>Movimientos</h2></div>
+ <div class="f" style="margin-bottom:12px"><label>Mostrar<select id="vE"><option value="">Todos</option><option value="uso">En uso</option><option value="lib">Liberados</option></select></label><label>Exportador<select id="vX"></select></label><label>Cereal<select id="vP"></select></label><label>Buscar silo<input id="vQ" inputmode="numeric"></label></div>
+ <div class="sc"><table><thead><tr><th>Silo</th><th>Exportador</th><th>Cereal</th><th class="n">Tn</th><th>Asignado</th><th>Salida</th><th>Nota</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+ <button type="button" id="mas" style="margin-top:12px" hidden></button>
 </section>
 <section id="prof" hidden>
  <div class="box f"><label>Exportador<select id="pE"></select></label><label>Cereal<select id="pP"></select></label><label>Mes<input type="month" id="pM"></label><label>Quincena<select id="pQ"><option value="1">1ª (1 al 15)</option><option value="2">2ª (16 a fin de mes)</option></select></label><button class="p" id="pD" type="button">Descargar Excel</button></div>
- <div id="pW"></div><div class="sc"><table><thead><tr><th>N° silo</th><th>Asignación</th><th>Salida o quincena</th><th class="n">Días cumplidos</th><th class="n">Toneladas</th><th class="n">Días a facturar</th><th class="n">Importe</th></tr></thead><tbody id="pB"></tbody><tfoot id="pT"></tfoot></table></div>
+ <div id="pW"></div><div class="k" id="pK"></div><div class="sc"><table><thead><tr><th>N° silo</th><th>Asignación</th><th>Salida o quincena</th><th class="n">Días cumplidos</th><th class="n">Toneladas</th><th class="n">Días a facturar</th><th class="n">Importe</th></tr></thead><tbody id="pB"></tbody></table></div><div class="tot" id="pT"></div>
 </section>
 <section id="conf" hidden>
- <h2>Copia de datos</h2><p>Sirve de respaldo. Al abrir una copia se suma a lo que ya hay y, si algo difiere, queda el cambio más nuevo.</p>
- <div class="f"><button type="button" id="cD">Descargar copia</button><button type="button" id="cU">Abrir copia</button><input type="file" id="cF" accept=".json" hidden></div>
- <div class="ed"><h2 style="margin-top:28px">Exportadores</h2><div class="sc"><table><thead><tr><th>Nombre</th><th>Sigla</th><th></th></tr></thead><tbody id="xB"></tbody></table></div>
- <button type="button" id="xN" style="margin-top:12px">Agregar exportador</button>
- <h2 style="margin-top:28px">Cereales</h2><div class="sc"><table><tbody id="rB"></tbody></table></div><button type="button" id="rN" style="margin-top:12px">Agregar cereal</button>
- <h2 style="margin-top:28px">Tarifas</h2><p class="m">Una por exportador y cereal. Sin tarifa no se puede descargar la proforma.</p><div class="sc"><table><thead><tr><th>Exportador</th><th>Cereal</th><th class="n">Tarifa U$/tn/día</th><th class="n">Días libres</th><th></th></tr></thead><tbody id="tB"></tbody></table></div>
- <h2 style="margin-top:28px">Capacidad de los silos</h2><p class="m">Se completa sola al asignar un silo nuevo. Un cambio acá vale para las próximas asignaciones.</p><div class="f" id="cB"></div></div>
-</section></main>
+<details id="dE"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 6H6ZM6 15V9h12v6M10 9V4h4v5"/></svg><span><b>Exportadores</b>Nombre y sigla de cada uno</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div><div class="sc"><table><thead><tr><th>Nombre</th><th>Sigla</th><th></th></tr></thead><tbody id="xB"></tbody></table></div><button type="button" id="xN" style="margin-top:12px">Agregar exportador</button></div></details>
+<details id="dC2"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M12 8c0-3 2-5 0-6-2 1 0 3 0 6ZM12 13c3 0 5-2 5-5-3 0-5 2-5 5ZM12 13c-3 0-5-2-5-5 3 0 5 2 5 5ZM12 18c3 0 5-2 5-5-3 0-5 2-5 5ZM12 18c-3 0-5-2-5-5 3 0 5 2 5 5Z"/></svg><span><b>Cereales</b>Los que se pueden elegir al asignar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div><div class="sc"><table><tbody id="rB"></tbody></table></div><button type="button" id="rN" style="margin-top:12px">Agregar cereal</button></div></details>
+<details id="dT"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span><b>Tarifas</b>Una por exportador y cereal. Sin tarifa no se puede descargar la proforma</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div><div class="sc"><table><thead><tr><th>Exportador</th><th>Cereal</th><th class="n">Tarifa U$/tn/día</th><th class="n">Días libres</th><th></th></tr></thead><tbody id="tB"></tbody></table></div></div></details>
+<details id="dS"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l4-4 4 4v12ZM13 21V11l4-4 4 4v10ZM3 13h8M3 17h8M13 16h8"/></svg><span><b>Capacidad de los silos</b>Un cambio vale para las próximas asignaciones</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div><div class="f" id="cB"></div></div></details>
+<details id="dB"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10-1 4.500 4.500 0 0 1 0 9ZM12 11v5M10 14l2 2 2-2"/></svg><span><b>Copia de datos</b>Respaldo de todo lo cargado</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div><p>Al abrir una copia se suma a lo que ya hay y, si algo difiere, queda el cambio más nuevo.</p><div class="f"><button type="button" id="cD">Descargar copia</button><button type="button" id="cU">Abrir copia</button><input type="file" id="cF" accept=".json" hidden></div></div></details>
+</section></main></div></div>
 <div id="login" hidden><form id="lg" class="box"><h2>Registro de silos</h2><label>Usuario<input id="lu" autocomplete="username" autocapitalize="none" required></label><label>Contraseña<input id="lp" type="password" autocomplete="current-password" required></label><p id="lE" class="err" role="alert"></p><button class="p">Entrar</button></form></div>
 <dialog id="dlg"><form id="dF"></form></dialog><div id="toast" role="status" hidden></div>
 <script>/*! ExcelJS 19-10-2023 */
@@ -126,7 +141,7 @@ const valido=d=>d&&d.v===1&&['reg','exp','sil'].every(t=>d[t]&&typeof d[t]=='obj
 const normal=d=>{d.cer??={girasol:{nom:'GIRASOL',u:1}};d.tar??={};for(const k in d.exp){const{tar,lib,...e}=d.exp[k];if(tar>0)d.tar[k+'_girasol']??={tar,lib,u:e.u};d.exp[k]=e}return d};
 const unir=(a,b)=>{const o={v:1};for(const t of T){o[t]={...a[t]};for(const k in b[t]){const x=o[t][k],y=b[t][k];if(!x||y.u>x.u||(y.u===x.u&&JSON.stringify(y)>JSON.stringify(x)))o[t][k]=y}}return o};
 const canon=d=>JSON.stringify(T.map(t=>Object.keys(d[t]).sort().map(k=>[k,Object.entries(d[t][k]).sort()])));
-let db=vacio(),sel=new Set,tab='silos',caps={};
+let db=vacio(),sel=new Set,tab='silos',caps={},filtro='',todos=false;
 try{const d=JSON.parse(localStorage.getItem(K));if(valido(d))db=normal(d)}catch{}
 const local=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch{aviso('No se pudo guardar en este navegador. Descargá una copia.')}};
 const set=(t,k,o)=>{db[t][k]={...db[t][k],...o,u:Math.max(Date.now(),(db[t][k]?.u||0)+1)}},guardar=()=>{local();pintar();sync()};
@@ -150,7 +165,7 @@ function form(){const l=silosDe(),n=l.filter(s=>!db.sil[s]);
  const oc=$('aF').value?l.map(s=>choca(s,$('aF').value,'')).filter(Boolean):[];
  const re=oc.length&&oc.every(r=>!r.sal&&r.asig<$('aF').value);$('aRw').hidden=!re;if(!re)$('aR').checked=false;
  $('aM').textContent=oc.length?'Ya ocupados: '+oc.map(r=>`${r.silo} (${db.exp[r.exp]?.sig}, ${db.cer[cerDe(r)]?.nom.toLowerCase()}, desde ${fd(r.asig)}${r.sal?' hasta '+fd(r.sal):''})`).join(', '):''}
-$('aCap').onchange=e=>{caps[e.target.dataset.c]=e.target.value};$('aS').oninput=$('aF').onchange=form;
+$('aCap').onchange=e=>{caps[e.target.dataset.c]=e.target.value};$('aS').oninput=$('aF').onchange=()=>{form();tarjetas()};
 $('fa').onsubmit=ev=>{ev.preventDefault();form();const l=silosDe(),f=$('aF').value,x=$('aE').value;
  if(!l.length)return $('aM').textContent='Escribí al menos un número de silo.';
  if(!x)return $('aM').textContent='Primero agregá un exportador en Configuración.';
@@ -158,23 +173,39 @@ $('fa').onsubmit=ev=>{ev.preventDefault();form();const l=silosDe(),f=$('aF').val
  if($('aR').checked)for(const s of l){const r=choca(s,f,'');if(r)set('reg',r.id,{sal:f})}
  else if($('aM').textContent)return;
  for(const s of l){if(!db.sil[s])set('sil',s,{cap:+caps[s]});set('reg',uid(),{por:usuario,silo:s,cap:db.sil[s].cap,exp:x,cer:$('aP').value,asig:f,sal:'',nota:''})}
- $('aS').value='';caps={};$('aR').checked=false;guardar();form();aviso(l.length===1?`Silo ${l[0]} asignado`:`${l.length} silos asignados`)};
+ $('aS').value='';caps={};$('aR').checked=false;sel.clear();guardar();form();aviso(l.length===1?`Silo ${l[0]} asignado`:`${l.length} silos asignados`)};
 
 $('lB').onclick=()=>{const f=$('lF').value,rs=[...sel].map(i=>({id:i,...db.reg[i]}));if(!f)return $('lM').textContent='Poné la fecha de salida.';
  const m=rs.filter(r=>f<r.asig);if(m.length)return $('lM').textContent='La salida es anterior a la asignación en: '+m.map(r=>r.silo).join(', ');
  rs.forEach(r=>set('reg',r.id,{sal:f}));sel.clear();$('lM').textContent='';guardar();aviso(rs.length+(rs.length>1?' silos liberados':' silo liberado'))};
 const opC=v=>cers().map(([k,c])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(c.nom)}</option>`).join('');
 const opE=v=>exps().map(([k,e])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(e.sig)} · ${esc(e.nom)}</option>`).join('');
-$('tb').onchange=e=>{const i=e.target.dataset.s;if(i){e.target.checked?sel.add(i):sel.delete(i);barra()}};
-function barra(){$('lib').hidden=!sel.size;$('libN').textContent=sel.size+(sel.size>1?' elegidos':' elegido')}
+// Ocupación vigente de cada silo: la abierta, o la que tiene salida a futuro
+const vigentes=()=>{const h=hoy(),m={};for(const r of regs().sort((a,b)=>b.asig.localeCompare(a.asig)))if(!r.sal||r.sal>h)m[r.silo]=r;return m};
+const dibujo=c=>{const k=c>=1200?0:26,w=c>=1200?46:32,x=(52-w)/2;return `<svg viewBox="0 0 52 66" aria-hidden="true"><path d="M${x} 65V${14+k}l${w/2}-12 ${w/2} 12V65Z" fill="currentColor" opacity=".55"/><path d="M${x} ${14+k}l${w/2}-12 ${w/2} 12Z" fill="currentColor"/>${[0,1,2,3].map(i=>25+k+i*11).filter(y=>y<62).map(y=>`<path d="M${x} ${y}h${w}" stroke="currentColor"/>`).join('')}</svg>`};
+function tarjetas(){const v=vigentes(),h=hoy(),pick=new Set(silosDe()),n=[...new Set([...Object.keys(db.sil),...Object.keys(v)])].map(Number).sort((a,b)=>a-b);
+ for(const b of $('ch').children)b.setAttribute('aria-pressed',b.dataset.f===filtro);
+ $('cards').innerHTML=n.filter(s=>!filtro||(filtro==='uso')===!!v[s]).map(s=>{const r=v[s],c=r?r.cap:db.sil[s].cap,d=r?num(h)-num(r.asig)+1:0;
+  return `<button type="button" class="card ${r?'on':''}" data-silo="${s}" aria-pressed="${r?sel.has(r.id):pick.has(s)}"><span><strong>${s}</strong><em>${r?'En uso':'Sin asignar'}</em></span>${dibujo(c)}<span>${r?`<b>${esc(db.exp[r.exp]?.sig)}</b><br>${esc(db.cer[cerDe(r)]?.nom)}<small>${r.sal?'Sale '+fd(r.sal):'Desde '+fd(r.asig)}</small>${d>0?`<small>${d} ${d>1?'días':'día'}</small>`:''}`:''}<small>${tn(c)} tn</small></span></button>`}).join('')||`<p class="m">${n.length?'No hay silos para mostrar.':'Todavía no hay silos. Cargá el primero arriba.'}</p>`;barra()}
+$('ch').onclick=e=>{if(e.target.dataset.f!==undefined){filtro=e.target.dataset.f;tarjetas()}};
+$('cards').onclick=e=>{const b=e.target.closest('[data-silo]');if(!b)return;const s=+b.dataset.silo,r=vigentes()[s];
+ if(r){if(r.sal)return editar(r.id);sel.has(r.id)?sel.delete(r.id):sel.add(r.id);$('lM').textContent=''}
+ else{const l=silosDe();$('aS').value=(l.includes(s)?l.filter(x=>x!==s):[...l,s]).join(', ');form()}
+ tarjetas();document.querySelector(`[data-silo="${s}"]`)?.focus({preventScroll:true})};
+function barra(){$('lib').hidden=!sel.size;const l=[...sel].map(i=>db.reg[i].silo).sort((a,b)=>a-b);$('libN').textContent=(l.length>1?'Silos ':'Silo ')+l.join(', ');$('lE1').hidden=l.length!==1}
+$('lC').onclick=()=>{sel.clear();$('lM').textContent='';tarjetas()};
+$('lE1').onclick=()=>editar([...sel][0]);
+$('lR').onclick=()=>{$('aS').value=[...sel].map(i=>db.reg[i].silo).join(', ');sel.clear();form();if(!$('aRw').hidden)$('aR').checked=true;tarjetas();$('fa').scrollIntoView({block:'center'});$('aE').focus({preventScroll:true})};
+$('mas').onclick=()=>{todos=!todos;pintar()};
 
 function dialogo(html,ok,del){$('dF').innerHTML=html+`<p class="err" id="dM" role="alert"></p><div class="f"><button class="p">Guardar</button><button type="button" id="dC">Cancelar</button>${del?'<button type="button" id="dX" style="margin-left:auto;color:var(--bad)">Eliminar</button>':''}</div>`;
  $('dC').onclick=()=>$('dlg').close();if(del){let n=0;$('dX').onclick=()=>{if(!n++)return $('dX').textContent='Confirmar eliminación';const m=del();if(m)return $('dM').textContent=m;$('dlg').close();guardar()}}
  $('dF').onsubmit=e=>{e.preventDefault();const m=ok();if(m)return $('dM').textContent=m;$('dlg').close();guardar()};$('dlg').showModal()}
-$('tb').onclick=e=>{const id=e.target.dataset.e;if(!id)return;const r=db.reg[id];
+$('tb').onclick=e=>{if(e.target.dataset.e)editar(e.target.dataset.e)};
+function editar(id){const r=db.reg[id];
  dialogo(`<h2>Silo ${esc(r.silo)}</h2>${r.por?`<p class="m">Lo cargó ${esc(r.por)}</p>`:''}<div class="f" style="margin-bottom:14px"><label class="x">Exportador<select id="eE">${opE(r.exp)}</select></label><label>Cereal<select id="eP">${opC(cerDe(r))}</select></label><label>Toneladas<select id="eC">${[...new Set([1200,300,r.cap])].map(c=>`<option ${c===r.cap?'selected':''}>${c}</option>`).join('')}</select></label><label>Asignación<input type="date" id="eA" value="${r.asig}" required></label><label>Salida<input type="date" id="eS" value="${r.sal}"></label><label class="x">Nota<input id="eN" value="${esc(r.nota)}"></label></div>`,
  ()=>{const a=$('eA').value,s=$('eS').value;if(s&&s<a)return 'La salida no puede ser anterior a la asignación.';const c=choca(r.silo,a,s,id);if(c)return `Se superpone con otra asignación del silo (${fd(c.asig)} a ${c.sal?fd(c.sal):'hoy'}).`;set('reg',id,{exp:$('eE').value,cer:$('eP').value,cap:+$('eC').value,asig:a,sal:s,nota:$('eN').value.trim()})},
- ()=>{set('reg',id,{del:1});sel.delete(id)})};
+ ()=>{set('reg',id,{del:1});sel.delete(id)})}
 const libre=(t,id,c,v)=>!Object.entries(db[t]).some(([k,x])=>k!==id&&!x.del&&x[c]===v);
 function dExp(id){const e=db.exp[id]||{nom:'',sig:''};
  dialogo(`<h2>${id?'Editar':'Nuevo'} exportador</h2><div class="f" style="margin-bottom:14px"><label class="x">Nombre<input id="eN" value="${esc(e.nom)}" required></label><label>Sigla<input id="eG" value="${esc(e.sig)}" required></label></div>`,
@@ -190,7 +221,7 @@ $('xN').onclick=()=>dExp();$('xB').onclick=e=>{if(e.target.dataset.x)dExp(e.targ
 $('cB').onchange=e=>{set('sil',e.target.dataset.c,{cap:+e.target.value});guardar()};
 
 let filas=[];
-function proforma(){const id=$('pE').value,cid=$('pP').value,mes=$('pM').value;if(!id||!cid||!mes){filas=[];$('pB').innerHTML=$('pT').innerHTML=$('pW').innerHTML='';$('pD').disabled=true;return}
+function proforma(){const id=$('pE').value,cid=$('pP').value,mes=$('pM').value;if(!id||!cid||!mes){filas=[];$('pB').innerHTML=$('pT').innerHTML=$('pW').innerHTML=$('pK').innerHTML='';$('pD').disabled=true;return}
  const[a,b]=quincena(mes,$('pQ').value),e=tarifa(id,cid);filas=calcular(id,cid,a,b);const w=[];
  if(!e&&filas.length)w.push(`Falta la tarifa de ${db.exp[id].sig} para ${db.cer[cid].nom.toLowerCase()}. Cargala en Configuración para poder descargar.`);
  if(hoy()<b&&filas.length)w.push('La quincena no terminó: los silos en uso se cuentan hasta el '+fd(b)+'.');
@@ -199,8 +230,9 @@ function proforma(){const id=$('pE').value,cid=$('pP').value,mes=$('pM').value;i
  const sup=[...new Set(regs().filter(r=>choca(r.silo,r.asig,r.sal,r.id)).map(r=>r.silo))];if(sup.length)w.unshift('Revisá antes de facturar: hay asignaciones superpuestas en los silos '+sup.join(', ')+'.');
  $('pW').innerHTML=w.map(t=>`<div class="warn">${esc(t)}</div>`).join('');$('pD').disabled=!filas.length||!e;
  $('pB').innerHTML=filas.map(r=>`<tr><td>${r.silo}</td><td>${fd(r.asig)}</td><td>${fd(r.fin)}${r.sale?' (salida)':''}</td><td class="n">${r.cum}</td><td class="n">${tn(r.cap)}</td><td class="n">${r.dias}</td><td class="n">${usd(r.imp)}</td></tr>`).join('')||'<tr><td colspan="7" class="m">No hay silos de este exportador y cereal en la quincena.</td></tr>';
- const s=filas.reduce((x,r)=>x+r.imp,0),fila=(t,v,c='')=>`<tr class="${c}"><td colspan="6" class="n">${t}</td><td class="n">${v}</td></tr>`;
- $('pT').innerHTML=filas.length?fila('Total tons.',tn(filas.reduce((x,r)=>x+r.cap,0)))+fila('Subtotal',usd(s))+fila('I.V.A. 21%',usd(s*.21))+fila('Total factura',usd(s*1.21),'big'):''}
+ const s=filas.reduce((x,r)=>x+r.imp,0);
+ $('pK').innerHTML=`<div><b>${new Set(filas.map(r=>r.silo)).size}</b>silos facturados</div><div><b>${tn(filas.reduce((x,r)=>x+r.cap,0))}</b>total tons.</div><div><b>${e?String(e.tar).replace('.',','):'—'}</b>tarifa U$/tn/día</div>`;
+ $('pT').innerHTML=filas.length?[['Subtotal',s],['I.V.A. 21%',s*.21],['Total factura',s*1.21]].map(([t,v])=>`<div>${t}<b>${usd(v)}</b></div>`).join(''):''}
 for(const i of ['pE','pP','pM','pQ'])$(i).onchange=proforma;
 async function excel(){const id=$('pE').value,cid=$('pP').value,e={...db.exp[id],...tarifa(id,cid)},cn=db.cer[cid].nom,q=$('pQ').value,mes=$('pM').value,[a,b]=quincena(mes,q);
  const wb=new ExcelJS.Workbook;await wb.xlsx.load(Uint8Array.from(atob(TPL),c=>c.charCodeAt()).buffer);const ws=wb.worksheets[0],n=filas.length,N=Math.max(35,n),u=11+N,f=s=>new Date(num(s)*D);
@@ -234,7 +266,7 @@ function conectar(){corta?.();listo=false;remoto={};est=['Conectando…',''];cab
   est=m.fromCache?['Sin conexión','Se sube solo cuando vuelva internet']:m.hasPendingWrites?['Guardando…','']:['Guardado en la nube','Actualizado '+hora()];
   if(canon(db)!==antes){local();pintar()}else cab();
   if(!m.fromCache&&!listo){listo=true;sync()}},falla)}
-function cab(){$('sync').innerHTML=`<b>${esc(est[0])}</b>${esc(est[1])}${usuario?` · ${esc(usuario)} <button class="s" type="button" id="out">Salir</button>`:''}`}
+function cab(){$('sync').className=/^(Guard|Conect)/.test(est[0])?'':'mal';$('sync').innerHTML=`<b>${esc(est[0])}</b>${esc(est[1])}${usuario?`<br>Usuario: ${esc(usuario)} <button class="s" type="button" id="out">Salir</button>`:''}`}
 const temaTxt=()=>$('tema').textContent=document.documentElement.dataset.theme==='light'?'Tema oscuro':'Tema claro';temaTxt();
 $('tema').onclick=()=>{const h=document.documentElement,c=h.dataset.theme!=='light';if(c)h.dataset.theme='light';else delete h.dataset.theme;try{localStorage.setItem('panel_expolog_tema',c?'claro':'oscuro')}catch{}temaTxt()};
 $('sync').onclick=e=>{if(e.target.id==='out')auth.signOut()};
@@ -247,19 +279,21 @@ $('cU').onclick=()=>$('cF').click();$('cF').onchange=async e=>{const f=e.target.
 function sels(i,h){const v=$(i).value;$(i).innerHTML=h;if([...$(i).options].some(o=>o.value===v))$(i).value=v}
 function pintar(){cab();
  sels('aE',opE());sels('aP',opC('girasol'));sels('pP',opC('girasol'));sels('vP','<option value="">Todos</option>'+opC());sels('pE',opE());sels('vX','<option value="">Todos</option>'+opE());
- const R=regs(),h=hoy(),uso=R.filter(r=>!r.sal||r.sal>h);
- $('kpi').innerHTML=`<span><b>${uso.length}</b>silos en uso</span><span><b>${tn(uso.reduce((s,r)=>s+r.cap,0))}</b>toneladas de capacidad</span>`;
+ const R=regs(),h=hoy(),vg=vigentes(),uso=Object.values(vg),sil=[...new Set([...Object.keys(db.sil),...Object.keys(vg)])],N=sil.length,cu=uso.reduce((s,r)=>s+r.cap,0),ct=sil.reduce((s,k)=>s+(vg[k]?.cap??db.sil[k].cap),0),kp=(v,t,l,c)=>`<div><b>${tn(v)} <small>de ${tn(t)}</small></b>${l}<i style="--p:${t?v/t*100:0}%;--c:var(--${c})"></i></div>`;
+ $('kpi').innerHTML=kp(uso.length,N,'silos en uso','acc')+kp(N-uso.length,N,'silos sin asignar','ter')+kp(cu,ct,'toneladas ocupadas','sig');
  for(const i of sel)if(!db.reg[i]||db.reg[i].del||db.reg[i].sal)sel.delete(i);
- const v=$('vE').value,x=$('vX').value,vp=$('vP').value,q=$('vQ').value.trim(),l=R.filter(r=>(!v||(v==='uso')===(!r.sal||r.sal>h))&&(!x||r.exp===x)&&(!vp||cerDe(r)===vp)&&(!q||String(r.silo).startsWith(q))).sort((a,b)=>b.asig.localeCompare(a.asig)||a.silo-b.silo);
- $('tb').innerHTML=l.map(r=>`<tr><td>${r.sal?'':`<input type="checkbox" data-s="${esc(r.id)}" aria-label="Elegir silo ${r.silo}" ${sel.has(r.id)?'checked':''}>`}</td><td><b>${esc(r.silo)}</b></td><td>${esc(db.exp[r.exp]?.sig)}</td><td>${esc(db.cer[cerDe(r)]?.nom)}</td><td class="n">${tn(r.cap)}</td><td>${fd(r.asig)}</td><td>${r.sal?fd(r.sal):'<span class="use">En uso</span>'}</td><td>${esc(r.nota)}</td><td><button type="button" class="s" data-e="${esc(r.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="9" class="m">No hay silos para mostrar.</td></tr>';
+ const v=$('vE').value,x=$('vX').value,vp=$('vP').value,q=$('vQ').value.trim(),l=R.filter(r=>(!v||(v==='uso')===(!r.sal||r.sal>h))&&(!x||r.exp===x)&&(!vp||cerDe(r)===vp)&&(!q||String(r.silo).startsWith(q))).sort((a,b)=>(b.sal||b.asig).localeCompare(a.sal||a.asig)||b.asig.localeCompare(a.asig)||a.silo-b.silo),ver10=todos?l:l.slice(0,10);
+ $('mas').hidden=l.length<=10;$('mas').textContent=todos?'Ver menos':`Ver todos (${l.length})`;
+ $('tb').innerHTML=ver10.map(r=>`<tr><td><b>${esc(r.silo)}</b></td><td>${esc(db.exp[r.exp]?.sig)}</td><td>${esc(db.cer[cerDe(r)]?.nom)}</td><td class="n">${tn(r.cap)}</td><td>${fd(r.asig)}</td><td>${r.sal?fd(r.sal):'<span class="use">En uso</span>'}</td><td>${esc(r.nota)}</td><td><button type="button" class="s" data-e="${esc(r.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="8" class="m">No hay movimientos para mostrar.</td></tr>';
  $('xB').innerHTML=exps().map(([k,e])=>`<tr><td>${esc(e.nom)}</td><td>${esc(e.sig)}</td><td><button type="button" class="s" data-x="${esc(k)}">Editar</button></td></tr>`).join('');
  $('rB').innerHTML=cers().map(([k,c])=>`<tr><td>${esc(c.nom)}</td><td><button type="button" class="s" data-r="${esc(k)}">Editar</button></td></tr>`).join('');
  $('tB').innerHTML=exps().flatMap(([k,e])=>cers().map(([j,c])=>{const t=tarifa(k,j);return `<tr><td>${esc(e.sig)}</td><td>${esc(c.nom)}</td><td class="n">${t?String(t.tar).replace('.',','):'<span class="m">Sin cargar</span>'}</td><td class="n">${t?t.lib:''}</td><td><button type="button" class="s" data-k="${esc(k)}" data-j="${esc(j)}">${t?'Editar':'Cargar'}</button></td></tr>`})).join('');
  $('cB').innerHTML=Object.entries(db.sil).map(([n,s])=>`<label style="flex:0 1 110px">Silo ${esc(n)}<select data-c="${esc(n)}">${[1200,300].map(c=>`<option ${c===s.cap?'selected':''}>${c}</option>`).join('')}</select></label>`).join('');
- barra();proforma()}
+ tarjetas();proforma()}
 for(const i of ['vE','vX','vP'])$(i).onchange=pintar;$('vQ').oninput=pintar;
-document.querySelector('nav').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;ver()}};
-function ver(){for(const b of document.querySelectorAll('nav button')){const o=b.dataset.t===tab;b.setAttribute('aria-selected',o);$(b.dataset.t).hidden=!o}}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;ver()}};
+const TIT={silos:['Registro de silos','Qué silo ocupa cada exportador y desde cuándo'],prof:['Proforma de almacenaje','Cálculo de la quincena por exportador y cereal'],conf:['Configuración','Exportadores, cereales, tarifas y silos']};
+function ver(){[$('tit').textContent,$('sub').textContent]=TIT[tab];for(const b of document.querySelectorAll('nav button')){const o=b.dataset.t===tab;b.setAttribute('aria-selected',o);$(b.dataset.t).hidden=!o}}
 {const h=hoy(),d=+h.slice(8);$('aF').value=$('lF').value=h;
  // por defecto, la última quincena terminada
  if(d>15){$('pM').value=h.slice(0,7);$('pQ').value='1'}else{$('pM').value=iso(num(h.slice(0,8)+'01')-1).slice(0,7);$('pQ').value='2'}}
