@@ -71,7 +71,7 @@ dialog{border:1px solid var(--line2);border-radius:16px;background:var(--soft);c
  <button type="button" id="mas" style="margin-top:12px" hidden></button>
 </section>
 <section id="ctl" hidden>
- <div class="box f"><label>Exportador<select id="ctE"></select></label><label>Desde<input type="date" id="ctA"></label><label>Hasta<input type="date" id="ctH"></label><button class="p" id="ctX" type="button">Planilla en Excel</button><button id="ctP" type="button">Solicitudes en PDF</button></div>
+ <div class="box f"><label>Exportador<select id="ctE"></select></label><label>Desde<input type="date" id="ctA"></label><label>Hasta<input type="date" id="ctH"></label><button id="ctO" type="button">Hoy</button><button id="ctQ" type="button">Quincena</button><button class="p" id="ctX" type="button">Planilla diaria en Excel</button><button id="ctP" type="button">Solicitudes en PDF</button></div>
  <div class="k" id="ctK"></div>
  <div class="sc"><table><thead><tr><th>Silo</th><th>Exportador</th><th>Cereal</th><th>Precinto Serv. Port.</th><th>Precinto exportador</th><th class="n">Toneladas</th><th>Cargó</th></tr></thead><tbody id="ctB"></tbody></table></div>
 </section>
@@ -561,10 +561,12 @@ const choca=(silo,a,s,yo)=>regs().find(r=>r.id!==yo&&r.silo===silo&&num(a)<(r.sa
 
 function quincena(mes,q){const[y,m]=mes.split('-').map(Number);return q==='1'?[mes+'-01',mes+'-15']:[mes+'-16',iso(Date.UTC(y,m,0)/D)]}
 const tarifa=(e,c)=>{const t=db.tar[e+'_'+c];return t&&!t.del?t:null};
-// Se cobra desde el día del precintado hasta el del desprecintado, los dos incluidos, solo lo que cae en la quincena
+// Se cobra desde el día del precintado hasta el del desprecintado, los dos incluidos, solo lo que cae en la quincena.
+// Si el silo se vuelve a precintar el mismo día que sale, ese día se cobra una vez: va en el precintado nuevo
+const sigue=r=>r.sal&&regs().some(o=>o.id!==r.id&&o.silo===r.silo&&o.asig===r.sal&&(o.asig>r.asig||orden(o,r)>0));
 function calcular(eid,cid,p0,p1){const e=tarifa(eid,cid)||{tar:0,lib:0},a=num(p0),b=num(p1);
- return regs().filter(r=>r.exp===eid&&cerDe(r)===cid).map(r=>{const s=r.sal?num(r.sal):1/0,sale=s<=b,fin=sale?s:b,ini=Math.max(a,num(r.asig));
-  const cum=fin-num(r.asig)+1,dias=fin-ini+1;return{...r,fin:iso(fin),sale,cum,dias,viejo:num(r.asig)<a,imp:cum>e.lib?dias*r.cap*e.tar:0}})
+ return regs().filter(r=>r.exp===eid&&cerDe(r)===cid).map(r=>{const s=r.sal?num(r.sal):1/0,sale=s<=b,fin=sale?s:b,ini=Math.max(a,num(r.asig)),mas=sale&&sigue(r)?0:1;
+  const cum=fin-num(r.asig)+mas,dias=fin-ini+mas;return{...r,fin:iso(fin),sale,mas,cum,dias,viejo:num(r.asig)<a,imp:cum>e.lib?dias*r.cap*e.tar:0}})
  .filter(r=>r.dias>0).sort((x,y)=>num(x.asig)-num(y.asig)||orden(x,y))}
 
 const silosDe=()=>[...new Set(($('aS').value.match(/\d+/g)||[]).map(Number))];
@@ -647,17 +649,19 @@ function control(){const a=$('ctA').value,b=$('ctH').value,ok=a&&b&&a<=b,h=ok?ho
  $('ctB').innerHTML=h.map(x=>`<tr class="g"><td colspan="5">${f4(x.f)} · ${SERV[x.t]} · ${esc(db.exp[x.exp]?.sig)}</td><td class="n">${tn(x.tn)}</td><td>${x.l.length} ${x.l.length>1?'silos':'silo'}</td></tr>`+x.l.map(r=>`<tr><td><b>${r.silo}</b></td><td>${esc(db.exp[r.exp]?.sig)}</td><td>${esc(db.cer[cerDe(r)]?.nom)}</td><td>${r.pre?esc(r.pre):'<span class="err">Falta</span>'}</td><td>${esc(r.pex)}</td><td class="n">${tn(r.cap)}</td><td>${esc(r.por)}</td></tr>`).join('')).join('')||`<tr><td colspan="7" class="m">${ok?'No hay movimientos en esas fechas.':'Revisá las fechas.'}</td></tr>`}
 for(const i of ['ctE','ctA','ctH'])$(i).onchange=control;
 const limpio=s=>s.replace(/[\\/:*?"<>|]/g,''),boton=(id,f)=>$(id).onclick=async()=>{$(id).disabled=true;try{await f()}catch(e){console.error(e);aviso('No se pudo armar el archivo: '+e.message)}$(id).disabled=false};
-async function planilla(){const a=$('ctA').value,b=$('ctH').value,exp=$('ctE').value,h=hojas(a,b,exp),wb=new ExcelJS.Workbook,fx=s=>s?new Date(num(s)*D):null,bd={style:'thin',color:{argb:'FF9AA7B5'}},B={top:bd,left:bd,bottom:bd,right:bd};
- const hoja=(nom,cols,filas,tit)=>{const w=wb.addWorksheet(nom,{views:[{state:'frozen',ySplit:4}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'4:4',margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}}});
-  w.columns=cols.map(c=>({width:c[1]}));w.getCell('A1').value='SERVICIOS PORTUARIOS S.A.';w.getCell('A1').font={bold:true,size:14};w.getCell('A2').value=`${tit} - ${exp?db.exp[exp].nom:'Todos los exportadores'} - ${f4(a)} al ${f4(b)}`;w.getCell('A2').font={bold:true};
-  cols.forEach((c,i)=>{const x=w.getCell(4,i+1);x.value=c[0];x.font={bold:true,color:{argb:'FFFFFFFF'}};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF123E6E'}};x.border=B;x.alignment={wrapText:true,vertical:'middle',horizontal:'center'}});
-  filas.forEach((f,i)=>f.v.forEach((v,c)=>{const x=w.getCell(5+i,c+1);x.value=v;x.border=B;x.alignment={horizontal:typeof v==='string'&&c>1?'left':'center'};if(v instanceof Date)x.numFmt='dd/mm/yyyy';else if(typeof v==='number'||v?.formula)x.numFmt='#,##0';if(f.t){x.font={bold:true};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE4EBF3'}}}else if(cols[c][0]==='Silo')x.numFmt='0'}));return w};
- let n=5;const m=[];for(const x of h){const i=n;for(const r of x.l){m.push({v:[fx(x.f),SERV[x.t],r.silo,r.pre||'',r.pex||'',r.cap,db.exp[r.exp]?.sig||'',db.cer[cerDe(r)]?.nom||'','','']});n++}
-  m.push({t:1,v:[fx(x.f),'Total '+SERV[x.t].toLowerCase(),x.l.length+(x.l.length>1?' silos':' silo'),'','',{formula:`SUM(F${i}:F${n-1})`,result:x.tn},'','','','']});n++}
- hoja('Movimientos',[['Fecha',12],['Servicio',22],['Silo',10],['Precinto Serv. Port.',14],['Precinto exportador',14],['Toneladas',12],['Exportador',14],['Cereal',12],['Control',10],['Observaciones',34]],m,'Precintados y desprecintados');
- const R=regs().filter(r=>(!exp||r.exp===exp)&&r.asig<=b&&(!r.sal||r.sal>=a)).sort((x,y)=>x.asig.localeCompare(y.asig)||orden(x,y));
- hoja('Por silo',[['Silo',10],['Exportador',14],['Cereal',12],['Toneladas',12],['Precinto Serv. Port.',14],['Precinto exportador',14],['Precintado',13],['Desprecintado',14],['Estado al '+f4(b),20],['Control',10],['Observaciones',34]],R.map(r=>({v:[r.silo,db.exp[r.exp]?.sig||'',db.cer[cerDe(r)]?.nom||'',r.cap,r.pre||'',r.pex||'',fx(r.asig),r.sal&&r.sal<=b?fx(r.sal):'',r.sal&&r.sal<=b?'Desprecintado':'Precintado','',r.nota||'']})),'Precintado y desprecintado de cada silo');
- baja(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),limpio(`Control de precintos ${exp?db.exp[exp].sig+' ':''}${a} al ${b}`)+'.xlsx')}
+// Una hoja por día, con los precintados y los desprecintados de ese día
+async function planilla(){const a=$('ctA').value,b=$('ctH').value,exp=$('ctE').value,h=hojas(a,b,exp),wb=new ExcelJS.Workbook,bd={style:'thin',color:{argb:'FF9AA7B5'}},B={top:bd,left:bd,bottom:bd,right:bd},fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
+ const C=[['Silo',9],['Exportador',15],['Cereal',13],['Precinto Serv. Port.',15],['Precinto exportador',15],['Toneladas',12],['Control',10],['Observaciones',36]];
+ for(const dia of [...new Set(h.map(x=>x.f))]){const w=wb.addWorksheet(f4(dia).replaceAll('/','-'),{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}}});
+  w.columns=C.map(c=>({width:c[1]}));w.getCell('A1').value='SERVICIOS PORTUARIOS S.A.';w.getCell('A1').font={bold:true,size:14};
+  w.getCell('A2').value=`Planilla diaria de precintos - ${f4(dia)}${exp?' - '+db.exp[exp].nom:''}`;w.getCell('A2').font={bold:true,size:12};let n=4;
+  for(const t of ['P','D']){const l=h.filter(x=>x.f===dia&&x.t===t).flatMap(x=>x.l);
+   w.mergeCells(n,1,n,8);const q=w.getCell(n,1);q.value=t==='P'?'PRECINTADOS':'DESPRECINTADOS';q.font={bold:true,color:{argb:'FFFFFFFF'}};q.fill=fill('FF123E6E');n++;
+   if(!l.length){w.mergeCells(n,1,n,8);w.getCell(n,1).value='Sin movimientos';w.getCell(n,1).font={italic:true};n+=2;continue}
+   C.forEach((c,i)=>{const x=w.getCell(n,i+1);x.value=c[0];x.font={bold:true};x.fill=fill('FFE4EBF3');x.border=B;x.alignment={wrapText:true,vertical:'middle',horizontal:'center'}});n++;const i0=n;
+   for(const r of l){[r.silo,db.exp[r.exp]?.sig||'',db.cer[cerDe(r)]?.nom||'',r.pre||'',r.pex||'',r.cap,'',''].forEach((v,i)=>{const x=w.getCell(n,i+1);x.value=v;x.border=B;x.alignment={horizontal:'center'};if(i===5)x.numFmt='#,##0'});n++}
+   [`Total: ${l.length} ${l.length>1?'silos':'silo'}`,'','','','',{formula:`SUM(F${i0}:F${n-1})`,result:l.reduce((s,r)=>s+r.cap,0)},'',''].forEach((v,i)=>{const x=w.getCell(n,i+1);x.value=v;x.font={bold:true};x.border=B;x.alignment={horizontal:i?'center':'left'};if(i===5)x.numFmt='#,##0'});w.mergeCells(n,1,n,5);n+=2}}
+ baja(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),limpio(`Planilla de precintos ${exp?db.exp[exp].sig+' ':''}${a===b?a:a+' al '+b}`)+'.xlsx')}
 // Solicitud de servicios con el formato de la planilla en papel: 19 silos por hoja
 function solicitudes(h,nombre){const p=new jspdf.jsPDF({unit:'pt',format:[612,1008]}),X=67,W=474,Y=20,H=19.7,F=19;let primera=true;p.setLineWidth(.8);
  const y=i=>Y+i*H,t=(s,x,i,o={})=>p.text(String(s),x,y(i)+14.5,o),fu=(e,z)=>{p.setFont('helvetica',e);p.setFontSize(z)};
@@ -669,6 +673,7 @@ function solicitudes(h,nombre){const p=new jspdf.jsPDF({unit:'pt',format:[612,10
   x.l.slice(k,k+F).forEach((r,i)=>{t(r.silo,X+36,14+i,{align:'center'});t(r.pex||'',X+149.5,14+i,{align:'center'});t(r.pre||'',X+301.5,14+i,{align:'center'});t(r.cap,X+425,14+i,{align:'center'})});
   fu('bolditalic',10);t('TOTAL',X+4,33);fu('bold',12.5);t(fin?x.tn:'Sigue en la hoja siguiente',X+425,33,{align:'center',maxWidth:96})}
  baja(p.output('blob'),nombre+'.pdf')}
+const rango=(a,b)=>{$('ctA').value=a;$('ctH').value=b;control()};$('ctO').onclick=()=>rango(hoy(),hoy());$('ctQ').onclick=()=>rango(...quincena(hoy().slice(0,7),+hoy().slice(8)>15?'2':'1'));
 boton('ctX',planilla);boton('ctP',()=>{const a=$('ctA').value,b=$('ctH').value,e=$('ctE').value;solicitudes(hojas(a,b,e),limpio(`Solicitudes de servicios ${e?db.exp[e].sig+' ':''}${a} al ${b}`))});
 
 let filas=[];
@@ -677,7 +682,7 @@ function proforma(){const id=$('pE').value,cid=$('pP').value,mes=$('pM').value;i
  if(!e&&filas.length)w.push(`Falta la tarifa de ${db.exp[id].sig} para ${db.cer[cid].nom.toLowerCase()}. Cargala en Configuración para poder descargar.`);
  if(hoy()<b&&filas.length)w.push('La quincena no terminó: los silos en uso se cuentan hasta el '+fd(b)+'.');
  if(e?.lib>0)w.push(`Días libres: ${e.lib}. Al superarlos se cobran todos los días de la quincena, como en la planilla original.`);
- const rep=[...new Set(filas.map(r=>r.silo).filter((s,i,l)=>l.indexOf(s)!==i))];if(rep.length)w.push('Silos precintados más de una vez en la quincena: '+rep.join(', ')+'. Suman dos veces en Total tons. y, si el cambio fue el mismo día, ese día se cobra en las dos filas.');
+ const rep=[...new Set(filas.map(r=>r.silo).filter((s,i,l)=>l.indexOf(s)!==i))];if(rep.length)w.push('Silos precintados más de una vez en la quincena: '+rep.join(', ')+'. Suman dos veces en Total tons. Si salió y se volvió a precintar el mismo día, ese día se cobra una sola vez, en el precintado nuevo.');
  const sup=[...new Set(regs().filter(r=>choca(r.silo,r.asig,r.sal,r.id)).map(r=>r.silo))];if(sup.length)w.unshift('Revisá antes de facturar: hay precintados superpuestos en los silos '+sup.join(', ')+'.');
  $('pW').innerHTML=w.map(t=>`<div class="warn">${esc(t)}</div>`).join('');$('pD').disabled=!filas.length||!e;$('pS').disabled=!hojas(a,b,id,cid).length;
  $('pB').innerHTML=filas.map(r=>`<tr><td>${r.silo}</td><td>${fd(r.asig)}</td><td>${fd(r.fin)}${r.sale?' (salida)':''}</td><td class="n">${r.cum}</td><td class="n">${tn(r.cap)}</td><td class="n">${r.dias}</td><td class="n">${usd(r.imp)}</td></tr>`).join('')||'<tr><td colspan="7" class="m">No hay silos de este exportador y cereal en la quincena.</td></tr>';
@@ -696,7 +701,7 @@ async function excel(){const id=$('pE').value,cid=$('pP').value,e={...db.exp[id]
  for(const[c,v]of[['E9',a],['F9',b]]){ws.getCell(c).value=f(v);ws.getCell(c).numFmt='dd/mm/yyyy'}
  for(let i=0;i<N;i++){const r=12+i,x=filas[i],row=ws.getRow(r);row.hidden=!x;if(x&&i>14)row.height=ws.getRow(13).height;
   if(!x){for(let c=1;c<=7;c++)ws.getCell(r,c).value=null;continue}
-  const m='+1',F=(s,v)=>({formula:s,result:v});
+  const m=x.mas?'+1':'',F=(s,v)=>({formula:s,result:v});
   [x.silo,f(x.asig),f(x.fin),F(`C${r}-B${r}${m}`,x.cum),x.cap,F(x.viejo?`C${r}-$E$9${m}`:`C${r}-B${r}${m}`,x.dias),F(`IF(D${r}>$G$7,(F${r})*E${r}*$G$5,0)`,x.imp)].forEach((v,c)=>{ws.getCell(r,c+1).value=v;if(i>14)ws.getCell(r,c+1).style=ws.getCell(13,c+1).style})}
  const s=filas.reduce((x,r)=>x+r.imp,0);ws.getCell(u+1,4).value='TOTAL TONS.:';ws.getCell(u+1,5).value={formula:`SUM(E12:E${u})`,result:filas.reduce((x,r)=>x+r.cap,0)};
  ws.getCell(u+2,7).value={formula:`SUM(G12:G${u})`,result:s};ws.getCell(u+3,7).value={formula:`G${u+2}*21%`,result:s*.21};ws.getCell(u+4,7).value={formula:`G${u+2}+G${u+3}`,result:s*1.21};
@@ -746,7 +751,7 @@ for(const i of ['vE','vX','vP'])$(i).onchange=pintar;$('vQ').oninput=pintar;
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;ver()}};
 const TIT={silos:['Registro de silos','Precintado y desprecintado por exportador'],ctl:['Control de precintos','Precintados y desprecintados por día, para comparar con lo hecho'],prof:['Proforma de almacenaje','Cálculo de la quincena por exportador y cereal'],conf:['Configuración','Exportadores, cereales, tarifas y silos']};
 function ver(){[$('tit').textContent,$('sub').textContent]=TIT[tab];for(const b of document.querySelectorAll('nav button')){const o=b.dataset.t===tab;b.setAttribute('aria-selected',o);$(b.dataset.t).hidden=!o}}
-{const h=hoy(),d=+h.slice(8);[$('ctA').value,$('ctH').value]=quincena(h.slice(0,7),d>15?'2':'1');$('aF').value=$('lF').value=h;
+{const h=hoy(),d=+h.slice(8);$('ctA').value=$('ctH').value=h;$('aF').value=$('lF').value=h;
  // por defecto, la última quincena terminada
  if(d>15){$('pM').value=h.slice(0,7);$('pQ').value='1'}else{$('pM').value=iso(num(h.slice(0,8)+'01')-1).slice(0,7);$('pQ').value='2'}}
 ver();pintar();
